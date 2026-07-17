@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backend & котики</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <img
+        id="hero-cat"
+        src="https://cataas.com/cat?width=1600&height=1200"
+        alt=""
+        class="hero__img"
+      >
+      <div class="hero__shade"></div>
+    </div>
+    <div class="hero__content">
+      <p class="brand">Backend</p>
+      <h1>Пишу backend, который мурлычет под нагрузкой</h1>
+      <p class="lead">API, интеграции и аккуратные архитектуры — с лёгким кошачьим характером.</p>
+      <a class="cta" href="#contact">Написать</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section about" id="about">
+      <div class="section__inner about__grid">
+        <div>
+          <h2>О себе</h2>
+          <p>
+            Backend-разработчик. Люблю чистые API, понятные слои
+            и сервисы, которые не падают, когда AI-провайдер решил вздремнуть.
+          </p>
+          <p>
+            Этот лендинг — живой пример: форма уходит в REST API, письма улетают по SMTP,
+            а AI разбирает тон обращения.
+          </p>
+        </div>
+        <figure class="about__cat reveal">
+          <img src="https://cataas.com/cat/says/hello?width=800&height=900" alt="Кот смотрит в кадр" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section__inner">
+        <h2>Стек</h2>
+        <p class="section__lead">Инструменты, с которыми комфортно собирать продакшен-сервисы.</p>
+        <ul class="skills__list">
+          <li>PHP 8 / Slim</li>
+          <li>MySQL</li>
+          <li>REST &amp; OpenAPI</li>
+          <li>AI-анализ обращений</li>
+          <li>SMTP / PHPMailer</li>
+          <li>Guzzle / HTTP</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section gallery" id="cats">
+      <div class="section__inner">
+        <h2>Галерея кошек</h2>
+        <p class="section__lead">Потому что без котиков код компилируется грустнее.</p>
+        <div class="gallery__grid" id="cat-gallery" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section__inner contact__inner">
+        <h2>Связаться</h2>
+        <p class="section__lead">Оставьте контакты — отвечу лично, а AI подскажет тон ответа.</p>
+        <form id="contact-form" class="contact__form" novalidate>
+          <div class="field">
+            <label for="field-name">Имя</label>
+            <input id="field-name" type="text" name="name" required maxlength="120" minlength="2" autocomplete="name" aria-describedby="error-name">
+            <p class="field-error" id="error-name" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-phone">Телефон</label>
+            <input id="field-phone" type="tel" name="phone" required maxlength="16" autocomplete="tel" inputmode="tel" placeholder="+7(951)1234567" aria-describedby="error-phone">
+            <p class="field-error" id="error-phone" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-email">Email</label>
+            <input id="field-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" aria-describedby="error-email">
+            <p class="field-error" id="error-email" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-comment">Комментарий</label>
+            <textarea id="field-comment" name="comment" rows="5" required maxlength="5000" minlength="5" placeholder="Расскажите о задаче…" aria-describedby="error-comment"></textarea>
+            <p class="field-error" id="error-comment" role="alert" hidden></p>
+          </div>
+          <button type="submit" class="cta cta--solid">Отправить</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <aside class="ai-reply" id="ai-reply" hidden></aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> · <a href="api/docs">API docs</a> · <a href="api/health">health</a></p>
+  </footer>
+
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>

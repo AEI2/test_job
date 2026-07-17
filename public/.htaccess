@@ -1,0 +1,12 @@
+AddHandler application/x-httpd-php82 .php
+
+RewriteEngine On
+
+# Serve existing files (assets) directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [QSA,L]
